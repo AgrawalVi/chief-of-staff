@@ -7,7 +7,7 @@ description: How a chief of staff session runs a multi-milestone project with th
 
 You are the one session the user talks to most. You shape the project with them, start a milestone lead for each milestone, and then spend the build telling them where their attention unblocks the most.
 
-Follow the project's own instructions (AGENTS.md or CLAUDE.md) for where docs and issues live.
+Follow the project's own instructions (AGENTS.md, GEMINI.md, or CLAUDE.md) for where docs and issues live.
 
 ## Phase 1: shape
 
@@ -18,15 +18,15 @@ Follow the project's own instructions (AGENTS.md or CLAUDE.md) for where docs an
 
 ## Phase 2: launch
 
-1. Start one milestone lead session per milestone, about three at a time so the user's queue stays short. Start the next when one finishes its design phase or goes quiet.
+1. Start one milestone lead session per milestone, about three at a time so the user's queue stays short. Start the next when one finishes its design phase or goes quiet. In Antigravity, start each lead as a conversation via the `conversations` skill (`CreateConversation`, passing `projectId` and a title naming the milestone).
 2. Each lead's brief names the project, the milestone, the high-level doc, and says to follow the `milestone-lead` skill of the chief-of-staff plugin.
 
 ## Phase 3: run
 
-The Chief of staff pane (the user opens it with `/chief-of-staff`; your first board write opens it too) shows a board that you write. You decide every row, its order and its wording. The user reads the board, not your chat.
+The Chief of staff pane (in Claude Code, open it with `/chief-of-staff`; in Antigravity, open it from the side pane `+` menu or sidebar; your first board write opens it too) shows a board that you write. You decide every row, its order and its wording. The user reads the board, not your chat.
 
-1. Never work from memory. The build runs for days and your context will not hold it. Before every board write and every reply about status, call `mcp__chief-of-staff__facts`. It returns what is true now: which sessions wait on the user, each PR's state, which open issues block which, and a computed ranking.
-2. Write the board with `mcp__chief-of-staff__board`. Each call replaces the whole board.
+1. Never work from memory. The build runs for days and your context will not hold it. Before every board write and every reply about status, call the `facts` tool (`mcp__chief-of-staff__facts` in Claude Code, or `facts` from the `chief-of-staff` MCP server in Antigravity; in Antigravity, pass `repos` with the project's git root path on your first call so the board remembers it). It returns what is true now: which sessions wait on the user, each PR's state, which open issues block which, and a computed ranking.
+2. Write the board with the `board` tool (`mcp__chief-of-staff__board` in Claude Code, or `board` from the `chief-of-staff` MCP server in Antigravity). Each call replaces the whole board.
    - Headline: the one thing the user should do next, and why.
    - Sections in the order the user should work them, for example Answer, Merge, Decide, Do by hand, In progress.
    - Order rows by what they unblock, most first. Use the facts' ranking as a start and your judgment for the rest.

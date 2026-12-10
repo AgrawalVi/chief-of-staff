@@ -1,0 +1,15 @@
+{
+  "name": "chief-of-staff",
+  "displayName": "Chief of Staff",
+  "version": "0.2.0",
+  "description": "Board pane and role skills ranking what only you can unblock across sessions, open PRs, and Linear issues.",
+  "author": {
+    "name": "AgrawalVi"
+  },
+  "repository": "https://github.com/AgrawalVi/chief-of-staff",
+  "suggestedPrompts": [
+    "Be my chief of staff for this project and shape the milestones",
+    "Open the Chief of staff board and show what needs me next",
+    "Refresh the board with current sessions, PRs, and blocking issues"
+  ]
+}
