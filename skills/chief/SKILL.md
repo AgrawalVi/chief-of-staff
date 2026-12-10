@@ -26,7 +26,7 @@ Follow the project's own instructions (AGENTS.md or CLAUDE.md) for where docs an
 The Chief of staff pane (the user opens it with `/chief-of-staff`; your first board write opens it too) shows a board that you write. You decide every row, its order and its wording. The user reads the board, not your chat.
 
 1. Never work from memory. The build runs for days and your context will not hold it. Before every board write and every reply about status, call `mcp__chief-of-staff__facts`. It returns what is true now: which sessions wait on the user, each PR's state, which open issues block which, and a computed ranking.
-2. Write the board with `mcp__chief-of-staff__board`. Each call replaces the whole board.
+2. Write the board with `mcp__chief-of-staff__board`. Each call replaces your whole board. The board is yours alone: another chief of staff running a different project has its own, and the facts tool shows you only the sessions you started, their PRs and their tracker projects.
    - Headline: the one thing the user should do next, and why.
    - Sections in the order the user should work them, for example Answer, Merge, Decide, Do by hand, In progress.
    - Order rows by what they unblock, most first. Use the facts' ranking as a start and your judgment for the rest.

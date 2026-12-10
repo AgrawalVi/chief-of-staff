@@ -46,8 +46,10 @@ const VIEW_OF: Record<QueueKind, QueueView> = {
 }
 
 // The same values the data file writes; a file reads only the atoms it declares.
-const snapshot = atom({ plugin: 'chief-of-staff', key: 'snapshot' } as const, EMPTY, { shape: 'snapshot-3' })
+const snapshot = atom({ plugin: 'chief-of-staff', key: 'snapshot' } as const, EMPTY, { shape: 'snapshot-4' })
 const board = atom({ plugin: 'chief-of-staff', key: 'board' } as const, null, { shape: 'board-1' })
+// The chief whose board a session that is not a chief asked to see.
+const chosen = atom({ plugin: 'chief-of-staff', key: 'chosen' } as const, null)
 const view = atom({ plugin: 'chief-of-staff', key: 'view' } as const, 'board' as QueueView)
 // Whether this session asked for the pane; until then the mod draws and polls nothing.
 const isOn = atom({ plugin: 'chief-of-staff', key: 'isOn' } as const, false)
@@ -240,6 +242,26 @@ export const register: Register = on => {
         links(item.id, URGENT.has(item.kind), { session: item.sessionLink, issue: item.issueUrl, issueId: item.issueId, pr: item.prUrl, prNumber: item.prNumber }),
       )
 
+    // A chief of staff always sees its own board; any other session picks among them.
+    const picker =
+      !snap.isOwn && snap.chiefs.length > 1 ? (
+        <Box flexDirection="row" gap={2} flexWrap="wrap">
+          {snap.chiefs.map(chief => (
+            <Button
+              key={`chief-${chief.writer}`}
+              plain
+              dimColor={chief.writer !== snap.shown}
+              onPress={async () => {
+                await update($, chosen, () => chief.writer)
+                await refresh($)
+              }}
+            >
+              {chief.writer === snap.shown ? `[ ${chief.project} ]` : chief.project}
+            </Button>
+          ))}
+        </Box>
+      ) : undefined
+
     const stale = held ? held.sections.flatMap(s => s.items).filter(i => stamp(i, snap.live).isDone).length : 0
     const body =
       shown !== 'board' ? (
@@ -250,7 +272,7 @@ export const register: Register = on => {
         )
       ) : !held ? (
         <Text dimColor wrap="wrap">
-          No board yet. The chief of staff session writes it. Until then, Sessions and PRs show the raw feed.
+          No board yet. A chief of staff session writes it. Until then, Sessions and PRs show every session and PR on this machine.
         </Text>
       ) : (
         [
@@ -285,6 +307,7 @@ export const register: Register = on => {
             {snap.isLoading ? 'Refreshing…' : snap.updatedAt ? `Refresh · ${ago(now, snap.updatedAt)}` : 'Loading…'}
           </Button>
         </Box>
+        {picker}
         <Box flexDirection="row" gap={2}>
           {tab('board', 'Board')}
           {tab('queue', `Sessions ${count('queue')}`)}

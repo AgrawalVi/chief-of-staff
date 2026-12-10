@@ -11,6 +11,8 @@ A Claude Code mod for running a large project as a tree of Claude sessions: one 
 - `mcp__chief-of-staff__facts` reads the current state of your sessions, open pull requests and Linear issues, with a computed ranking. The chief of staff calls it instead of relying on memory.
 - `mcp__chief-of-staff__board` replaces the board.
 
+Each chief of staff has its own board and sees only its own tree: the sessions it started, their pull requests, and the open issues of their Linear projects. Run two projects at once and neither overwrites the other. `/chief-of-staff` in a chief's own session shows its board. In any other session it shows the board written last, with a row of project names to switch when there is more than one.
+
 When what needs you changes, the mod messages the session that wrote the board so it rewrites it. At most once every five minutes.
 
 **Three skills.**

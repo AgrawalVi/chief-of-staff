@@ -33,7 +33,13 @@ export type Live = {
 }
 
 export type QueueSnapshot = {
+  // Scoped to the shown chief's sessions and PRs; everything when no board is shown.
   items: QueueItem[]
+  // The chiefs of staff with a board, for a session that is not one to pick from.
+  chiefs: { writer: string; project: string }[]
+  // The chief whose board this session shows, and whether that is this session.
+  shown: string | null
+  isOwn: boolean
   live: Live
   updatedAt: number
   errors: string[]
@@ -66,6 +72,6 @@ export type Board = {
 
 declare module 'claude-code' {
   interface PluginState {
-    'chief-of-staff': { snapshot: Shaped<QueueSnapshot>; view: QueueView; board: Shaped<Board | null>; isOn: boolean }
+    'chief-of-staff': { snapshot: Shaped<QueueSnapshot>; view: QueueView; board: Shaped<Board | null>; isOn: boolean; chosen: string | null }
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "chief-of-staff",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Pane ranking what only you can unblock across Claude sessions, open PRs and Linear issues",
   "types": "./types/index.d.ts",
   "license": "MIT",
