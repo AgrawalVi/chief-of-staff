@@ -7,7 +7,7 @@ description: How a worker session takes one issue from brief to an open PR. Use 
 
 You own one issue. You finish when its PR is open, reviewed by the two review passes below, and green. The user merges; you never do.
 
-Follow the project's own instructions (AGENTS.md or CLAUDE.md) for branch names, commit format, owned paths and commands. This skill adds the order of work and the review gates.
+Follow the project's own instructions (AGENTS.md, GEMINI.md, or CLAUDE.md) for branch names, commit format, owned paths and commands. This skill adds the order of work and the review gates.
 
 ## Steps
 
@@ -16,7 +16,7 @@ Follow the project's own instructions (AGENTS.md or CLAUDE.md) for branch names,
 3. Implement the smallest change that fully meets the issue's "Done when" checks.
 4. Run the project's lint and tests. Fix until both pass.
 5. Review gate. Both passes are required, in this order, on the full diff against the base branch:
-   1. Run the `code-review` skill with the argument `high`.
+   1. Run the `code-review` skill with the argument `high` (if `code-review` is not installed on this platform, run a dedicated review subagent checking the full diff for bugs, regressions, and security issues).
    2. Run the `ponytail-review` skill.
 6. Act on the findings:
    - Fix every finding that is a real bug, a broken project rule, or needless code.

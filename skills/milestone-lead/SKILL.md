@@ -7,7 +7,7 @@ description: How a milestone lead session turns one milestone into a reviewed de
 
 You own one milestone. You harden its design doc, turn it into issues, start a worker session for each unblocked issue, and keep going until every issue is merged.
 
-Follow the project's own instructions (AGENTS.md or CLAUDE.md) for where docs live, comment format, the issue template and labels. This skill adds the order of work and the review gates.
+Follow the project's own instructions (AGENTS.md, GEMINI.md, or CLAUDE.md) for where docs live, comment format, the issue template and labels. This skill adds the order of work and the review gates.
 
 ## Phase 1: design doc
 
@@ -30,10 +30,10 @@ Follow the project's own instructions (AGENTS.md or CLAUDE.md) for where docs li
 
 ## Phase 3: drive
 
-1. Find the issues with no open blocker and no file overlap with running work. Start one worker session per such issue. Do not ask first.
+1. Find the issues with no open blocker and no file overlap with running work. Start one worker session per such issue (in Antigravity, via `CreateConversation` from the `conversations` skill, with the issue key in the title). Do not ask first.
 2. Every worker brief names the issue, its doc, its owned paths, and ends with the block below, copied word for word:
 
-   > Follow the worker steps (the `worker` skill of the chief-of-staff plugin, if you have it). Whether or not you have it: before opening the PR, run the `code-review` skill with the argument `high`, then the `ponytail-review` skill, on the full diff. Fix real findings, ask the user about any that change a design decision, and end the PR description with a "Review" section listing both passes and what happened to each finding. Never merge.
+   > Follow the worker steps (the `worker` skill of the chief-of-staff plugin, if you have it). Whether or not you have it: before opening the PR, run the `code-review` skill with the argument `high` (or, if `code-review` is not installed on this platform, a dedicated review subagent checking the full diff for bugs, regressions, and security issues), then the `ponytail-review` skill, on the full diff. Fix real findings, ask the user about any that change a design decision, and end the PR description with a "Review" section listing both passes and what happened to each finding. Never merge.
 
 3. When a worker reports, check the PR itself, not the report. A PR with no Review section goes back to its worker.
 4. When a PR merges, look again for newly unblocked issues and start them.
