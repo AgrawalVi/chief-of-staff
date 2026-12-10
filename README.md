@@ -17,7 +17,7 @@ When what needs you changes, the mod messages the session that wrote the board s
 
 - `chief-of-staff:chief` shapes the project with you, splits it into milestones, starts the leads, and keeps the board.
 - `chief-of-staff:milestone-lead` writes the milestone's design doc, runs three review subagents on it (gaps, slicing, simplicity), asks you the open questions, creates the issues, and starts a worker for each unblocked one.
-- `chief-of-staff:worker` builds one issue. Before opening a pull request it must run `code-review` at `high` and `ponytail-review`, and list both in the PR description.
+- `chief-of-staff:worker` builds one issue. A big pull request (over about 300 changed lines or 10 files) goes through a review loop before it reaches you: `code-review` at `high` plus a fresh `ponytail-review` subagent, both posting on the PR, at most two rounds, with a summary in the PR description. Small and docs pull requests skip it.
 
 You answer every design fork and merge every pull request. No session does either for you.
 
@@ -27,7 +27,7 @@ You answer every design fork and merge every pull request. No session does eithe
 - The Linear connector, connected in the session. Without it the board still works, ranked by session nesting and PR stacks only.
 - The `gh` CLI, signed in.
 - macOS, for opening links.
-- The `ponytail-review` skill, for the worker's second review pass. `code-review` ships with Claude Code.
+- The `ponytail-review` skill, for the second pass of the review loop. `code-review` ships with Claude Code.
 
 ## Install
 

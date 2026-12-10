@@ -7,7 +7,7 @@ description: How a milestone lead session turns one milestone into a reviewed de
 
 You own one milestone. You harden its design doc, turn it into issues, start a worker session for each unblocked issue, and keep going until every issue is merged.
 
-Follow the project's own instructions (AGENTS.md or CLAUDE.md) for where docs live, comment format, the issue template and labels. This skill adds the order of work and the review gates.
+Follow the project's own instructions (AGENTS.md or CLAUDE.md) for where docs live, comment format, the issue template and labels. This skill adds the order of work, the doc review gate and the workers' review loop.
 
 ## Phase 1: design doc
 
@@ -38,9 +38,9 @@ Follow the project's own instructions (AGENTS.md or CLAUDE.md) for where docs li
    - If a worker reports the issue is harder than its brief said, restart that issue on Fable.
 3. Every worker brief names the issue, its doc, its owned paths, and ends with the block below, copied word for word:
 
-   > Follow the worker steps (the `worker` skill of the chief-of-staff plugin, if you have it). Whether or not you have it: before opening the PR, run the `code-review` skill with the argument `high` yourself, then the `ponytail-review` skill in a fresh subagent on Sonnet, both on the full diff. Fix real findings, ask the user about any that change a design decision, and end the PR description with a "Review" section listing both passes and what happened to each finding. Never merge.
+   > Follow the worker steps (the `worker` skill of the chief-of-staff plugin, if you have it). Whether or not you have it: if the PR is big (more than about 300 changed lines or 10 files), run a review loop on it before reporting it ready. One round is the `code-review` skill with the arguments `high --comment`, then a fresh Sonnet subagent that runs `ponytail-review` and posts real findings as inline PR comments. Fix real findings and reply on each comment; ask the user about any that change a design decision. If a round finds only nits, fix them and stop. At most 2 rounds, a 3rd only if round 2 found a real bug. Nothing outside the issue goes into the PR. End the PR description with a "Review loop" summary. A small PR or a docs PR skips the loop and says so in its description. Never merge.
 
-4. When a worker reports, check the PR itself, not the report. A PR with no Review section goes back to its worker.
+4. When a worker reports, check the PR itself, not the report. A big PR with no Review loop summary goes back to its worker.
 5. When a PR merges, look again for newly unblocked issues and start them.
 6. Route the user's answers to the worker that asked. Keep your own replies short: what merged, what started, what waits on the user.
 7. The milestone is done when every issue is merged or the user has cancelled it. Report to the session that started you.
