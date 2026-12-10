@@ -13,12 +13,12 @@ Follow the project's own instructions (AGENTS.md or CLAUDE.md) for where docs an
 
 1. Talk the goal through with the user until the requirements are clear. Requirements only: what must be true at the end, not how to build it.
 2. Split the work into milestones, each one area with roughly 8 to 15 issues. Write the project's high-level design doc: the goal, the requirements, the milestones, and what is out of scope.
-3. Doc review gate. Run the same three review subagents the milestone lead uses (gaps, slicing at milestone level, simplicity), in parallel, on the high-level doc. Record each finding as a comment on the doc. Fold in what changes no decision; ask the user the rest in one pass.
+3. Doc review gate. Run the same three review subagents the milestone lead uses (gaps and slicing at milestone level on Opus, simplicity on Sonnet), in parallel, on the high-level doc. Record each finding as a comment on the doc. Fold in what changes no decision; ask the user the rest in one pass.
 4. Stop until the user approves the doc and the milestones.
 
 ## Phase 2: launch
 
-1. Start one milestone lead session per milestone, about three at a time so the user's queue stays short. Start the next when one finishes its design phase or goes quiet.
+1. Start one milestone lead session per milestone, on Opus, about three at a time so the user's queue stays short. Start the next when one finishes its design phase or goes quiet.
 2. Each lead's brief names the project, the milestone, the high-level doc, and says to follow the `milestone-lead` skill of the chief-of-staff plugin.
 
 ## Phase 3: run
@@ -36,6 +36,16 @@ The Chief of staff pane (the user opens it with `/chief-of-staff`; your first bo
 4. Keep chat replies to a line or two that point at the board.
 5. Route the user's answers to the session that asked.
 6. When a milestone finishes, review its leftover backlog stubs with the user.
+
+## Models
+
+Spend at the top of the tree and save at the leaves, and never review with a weaker model than the author's.
+
+- You: Fable while shaping the project in Phase 1. Once the build is running, Opus is enough for keeping the board; tell the user once that they can switch you.
+- Milestone leads: Opus.
+- Workers: Sonnet for small, well-bounded changes, Fable for anything complex. The lead chooses per issue and leans Fable when unsure.
+- Doc reviewers: Opus for gaps and slicing, Sonnet for simplicity.
+- If a named model is not available, use the next stronger one.
 
 ## Rules
 

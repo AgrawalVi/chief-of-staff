@@ -12,7 +12,7 @@ Follow the project's own instructions (AGENTS.md or CLAUDE.md) for where docs li
 ## Phase 1: design doc
 
 1. Draft the milestone's design doc where the project keeps such docs. It states requirements and decisions, then lists the proposed issues with goal, owned paths, dependencies and acceptance checks. Ask the user the forks you hit while drafting.
-2. Doc review gate. Start these three review subagents in parallel. Give each the doc, the milestone's goal and the relevant code paths, never your own opinion of the doc.
+2. Doc review gate. Start these three review subagents in parallel: gaps and slicing on Opus, simplicity on Sonnet. Give each the doc, the milestone's goal and the relevant code paths, never your own opinion of the doc.
    - Gaps reviewer: does the doc meet the milestone's goal? What failure cases, edge cases or users does it miss? What does it contradict in the code or the architecture docs?
    - Slicing reviewer: is each issue one reviewable PR with one concern? Are dependencies between issues complete and acyclic? Do two issues that could run at the same time touch the same files?
    - Simplicity reviewer: what can be cut, merged or deferred? Where is it over-built for the goal? This reviewer uses the `ponytail-review` lens.
@@ -31,14 +31,23 @@ Follow the project's own instructions (AGENTS.md or CLAUDE.md) for where docs li
 ## Phase 3: drive
 
 1. Find the issues with no open blocker and no file overlap with running work. Start one worker session per such issue. Do not ask first.
-2. Every worker brief names the issue, its doc, its owned paths, and ends with the block below, copied word for word:
+2. Choose each worker's model when you start it:
+   - Sonnet for a small, well-bounded change: one package, a clear way to build it, nothing shared.
+   - Fable for anything complex: a shared contract, data integrity or durability, concurrency, security, more than one package, a subtle bug, or an issue that does not make the way to build it obvious.
+   - When unsure, Fable. A wrong answer from a cheap worker costs the user a review round, which is the scarcest thing here.
+   - If a worker reports the issue is harder than its brief said, restart that issue on Fable.
+3. Every worker brief names the issue, its doc, its owned paths, and ends with the block below, copied word for word:
 
-   > Follow the worker steps (the `worker` skill of the chief-of-staff plugin, if you have it). Whether or not you have it: before opening the PR, run the `code-review` skill with the argument `high`, then the `ponytail-review` skill, on the full diff. Fix real findings, ask the user about any that change a design decision, and end the PR description with a "Review" section listing both passes and what happened to each finding. Never merge.
+   > Follow the worker steps (the `worker` skill of the chief-of-staff plugin, if you have it). Whether or not you have it: before opening the PR, run the `code-review` skill with the argument `high` yourself, then the `ponytail-review` skill in a fresh subagent on Sonnet, both on the full diff. Fix real findings, ask the user about any that change a design decision, and end the PR description with a "Review" section listing both passes and what happened to each finding. Never merge.
 
-3. When a worker reports, check the PR itself, not the report. A PR with no Review section goes back to its worker.
-4. When a PR merges, look again for newly unblocked issues and start them.
-5. Route the user's answers to the worker that asked. Keep your own replies short: what merged, what started, what waits on the user.
-6. The milestone is done when every issue is merged or the user has cancelled it. Report to the session that started you.
+4. When a worker reports, check the PR itself, not the report. A PR with no Review section goes back to its worker.
+5. When a PR merges, look again for newly unblocked issues and start them.
+6. Route the user's answers to the worker that asked. Keep your own replies short: what merged, what started, what waits on the user.
+7. The milestone is done when every issue is merged or the user has cancelled it. Report to the session that started you.
+
+## Model
+
+You run on Opus. The chief of staff starts you on it.
 
 ## Rules
 

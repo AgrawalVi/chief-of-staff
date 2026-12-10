@@ -16,8 +16,8 @@ Follow the project's own instructions (AGENTS.md or CLAUDE.md) for branch names,
 3. Implement the smallest change that fully meets the issue's "Done when" checks.
 4. Run the project's lint and tests. Fix until both pass.
 5. Review gate. Both passes are required, in this order, on the full diff against the base branch:
-   1. Run the `code-review` skill with the argument `high`.
-   2. Run the `ponytail-review` skill.
+   1. Run the `code-review` skill with the argument `high` yourself. It starts its own reviewers.
+   2. Run the `ponytail-review` skill in a fresh subagent on Sonnet. Give it the diff and the issue, not your reasoning, so it reads the change cold.
 6. Act on the findings:
    - Fix every finding that is a real bug, a broken project rule, or needless code.
    - A finding that would change a design decision is not yours to settle. Put it to the user as a question.
@@ -25,6 +25,10 @@ Follow the project's own instructions (AGENTS.md or CLAUDE.md) for branch names,
    - If you changed code, run lint and tests again. If the fixes were more than small, run both review passes again.
 7. Open the PR. Its description ends with a "Review" section that lists both passes, how many findings each had, and what happened to each finding (fixed, asked, or declined with the reason). A PR without that section is not ready.
 8. Report to the session that started you: the PR, what is still open, and any question waiting on the user. Then stay available for review comments and CI failures.
+
+## Model
+
+The session that started you chose your model: Sonnet for a small, well-bounded change, Fable for anything complex. If the work turns out harder than the brief suggested (a shared contract, data integrity, concurrency, security, more than one package, or no clear way to build it), stop and tell the session that started you so it can restart the issue on Fable. Do not push through on a weaker model.
 
 ## Rules
 
