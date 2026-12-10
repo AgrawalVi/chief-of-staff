@@ -1,4 +1,4 @@
-import type { QueueItem, QueueKind } from '../types'
+import type { QueueItem, QueueKind } from './types.ts'
 
 export const STALE_MS = 14 * 24 * 3600_000
 // An open PR no live session owns stops asking for attention after this long.

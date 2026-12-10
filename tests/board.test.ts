@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
-import { factsOf, parseBoard, stamp } from '../hooks/board.ts'
-import type { Live, QueueItem } from '../types'
+import { factsOf, parseBoard, stamp } from '../core/board.ts'
+import type { Live, QueueItem } from '../core/types.ts'
 
 const live: Live = {
   sessions: { local_a: { state: 'needs_input', title: 'ENG-1', link: 'claude://a' } },

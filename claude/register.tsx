@@ -1,8 +1,8 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
-import type { BoardItem, QueueItem, QueueKind, QueueView } from '../types'
-import { URGENT, stamp } from './board.ts'
+import type { BoardItem, QueueItem, QueueKind, QueueView } from '../core/types.ts'
+import { URGENT, stamp } from '../core/board.ts'
 import { EMPTY, facts, refresh, saveBoard } from './data.ts'
 
 const PANE = 'chief-of-staff'

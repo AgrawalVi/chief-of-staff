@@ -1,4 +1,4 @@
-import type { Board, BoardItem, BoardSection, Live, QueueItem, QueueKind } from '../types'
+import type { Board, BoardItem, BoardSection, Live, QueueItem, QueueKind } from './types.ts'
 
 const MAX_SECTIONS = 8
 const MAX_ITEMS = 40

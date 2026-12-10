@@ -1,10 +1,10 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface } from 'claude-code'
 
-import type { Board, Live, QueueSnapshot } from '../types'
-import { URGENT, factsOf, parseBoard } from './board.ts'
-import { STALE_MS, issueKey, prKind, rank, repoRoot } from './rank.ts'
-import type { Issue, Pr, Session } from './rank.ts'
+import type { Board, Live, QueueSnapshot } from '../core/types.ts'
+import { URGENT, factsOf, parseBoard } from '../core/board.ts'
+import { STALE_MS, issueKey, prKind, rank, repoRoot } from '../core/rank.ts'
+import type { Issue, Pr, Session } from '../core/rank.ts'
 import { fetchIssues, fetchPrs, fetchSessions } from './sources.ts'
 
 const BOARD_KEY = 'board'

@@ -1,6 +1,6 @@
 import type { EngineInterface } from 'claude-code'
 
-import type { Issue, Pr, Session } from './rank.ts'
+import type { Issue, Pr, Session } from '../core/rank.ts'
 
 const GH_CANDIDATES = ['gh', '/opt/homebrew/bin/gh', '/usr/local/bin/gh']
 const PR_FIELDS =

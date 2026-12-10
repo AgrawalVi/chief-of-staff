@@ -2,7 +2,8 @@
   "name": "chief-of-staff",
   "version": "0.2.0",
   "description": "Pane ranking what only you can unblock across Claude sessions, open PRs and Linear issues",
-  "types": "./types/index.d.ts",
+  "types": "./claude/types/index.d.ts",
+  "hooks": "./claude/hooks.json",
   "license": "MIT",
   "author": {
     "name": "AgrawalVi"

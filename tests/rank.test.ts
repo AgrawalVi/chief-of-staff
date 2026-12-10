@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
-import { checks, rank } from '../hooks/rank.ts'
-import type { Issue, Pr, Session } from '../hooks/rank.ts'
+import { checks, rank } from '../core/rank.ts'
+import type { Issue, Pr, Session } from '../core/rank.ts'
 
 const NOW = Date.parse('2026-12-03T20:00:00Z')
 const AN_HOUR_AGO = '2026-12-03T19:00:00Z'

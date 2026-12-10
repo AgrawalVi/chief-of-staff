@@ -1,3 +1,5 @@
+// Self-contained type contract required by Claude Code plugin validation (no external imports allowed).
+
 export type QueueKind =
   | 'answer'
   | 'failed'
@@ -25,7 +27,6 @@ export type QueueItem = {
   issueUrl?: string
 }
 
-// What is true right now, keyed so a board row can be checked against it.
 export type Live = {
   sessions: Record<string, { state: string; title: string; link?: string }>
   prs: Record<string, { kind: QueueKind | 'draft'; url: string }>
@@ -42,9 +43,7 @@ export type QueueSnapshot = {
 
 export type BoardItem = {
   title: string
-  // One line: why this needs the user and what it unblocks.
   why?: string
-  // A short verb for what the user does: Answer, Merge, Decide, Do by hand.
   action?: string
   session?: string
   pr?: number
@@ -57,10 +56,8 @@ export type Board = {
   project: string
   headline: string
   sections: BoardSection[]
-  // The session that wrote it, which is told when the facts move.
   writer: string
   writtenAt: number
-  // What needed the user when it was written.
   facts: string
 }
 
