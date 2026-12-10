@@ -1,0 +1,5 @@
+{
+  "name": "chief-of-staff",
+  "owner": { "name": "AgrawalVi" },
+  "plugins": [{ "name": "chief-of-staff", "source": "./" }]
+}

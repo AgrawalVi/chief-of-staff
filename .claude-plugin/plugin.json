@@ -1,0 +1,11 @@
+{
+  "name": "chief-of-staff",
+  "version": "0.2.0",
+  "description": "Pane ranking what only you can unblock across Claude sessions, open PRs and Linear issues",
+  "types": "./types/index.d.ts",
+  "license": "MIT",
+  "author": {
+    "name": "AgrawalVi"
+  },
+  "repository": "https://github.com/AgrawalVi/chief-of-staff"
+}
