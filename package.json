@@ -1,0 +1,16 @@
+{
+  "name": "chief-of-staff",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:antigravity": "node antigravity/build.mjs",
+    "test:antigravity": "node --test antigravity/tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.1",
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "esbuild": "^0.25.0",
+    "zod": "^3.25.0"
+  }
+}
