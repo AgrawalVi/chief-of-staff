@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "chief-of-staff": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/antigravity/dist/server.mjs",
+        "--data-dir=${PLUGIN_DATA}"
+      ]
+    }
+  }
+}
